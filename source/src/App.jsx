@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useScroll, useSpring, useTransform, animate, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { LINKS, ORGS, STATS, CAREER, DEALS, REPORTS, SKILLS, EDU } from './data.js'
+import { LINKS, ORGS, STATS, CAREER, DEALS, REPORTS, SKILLS, EDU, GALLERY } from './data.js'
 import amr from './assets/amr.jpg'
 import ghazl from './assets/ghazl.png'
 import { Pitch3D } from './three.jsx'
@@ -11,7 +11,7 @@ const up = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition
 const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } }
 const Reveal = ({ children, className, as = 'div', ...p }) => {
   const M = motion[as]
-  return <M className={className} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }} {...p}>{children}</M>
+  return <M className={className} variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.01 }} {...p}>{children}</M>
 }
 const Rich = ({ t }) => Array.isArray(t) ? <>{t[0]}<b>{t[1]}</b>{t[2]}</> : t
 
@@ -33,7 +33,7 @@ function Nav() {
   const { scrollYProgress } = useScroll(), x = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   return <nav><div className="wrap">
     <a className="brand" href="#top"><span className="mono">AE</span>AMR ELASSY</a>
-    <div className="links">{[['clubs', 'Clubs'], ['experience', 'Experience'], ['transfers', 'Transfers'], ['reports', 'Reports'], ['skills', 'Skills'], ['contact', 'Contact']].map(([h, l]) => <a key={h} href={'#' + h}>{l}</a>)}</div>
+    <div className="links">{[['clubs', 'Clubs'], ['experience', 'Experience'], ['transfers', 'Transfers'], ['reports', 'Reports'], ['skills', 'Skills'], ['gallery', 'Gallery'], ['contact', 'Contact']].map(([h, l]) => <a key={h} href={'#' + h}>{l}</a>)}</div>
     <div className="soc"><a href={LINKS.linkedin} aria-label="LinkedIn"><I n="in" /></a><a href={'mailto:' + LINKS.email} aria-label="Email"><I n="mail" /></a></div>
   </div><motion.i className="prog" style={{ scaleX: x }} /></nav>
 }
@@ -170,6 +170,28 @@ function Edu() {
   </div></section>
 }
 
+function Gallery() {
+  const [i, setI] = useState(-1), n = GALLERY.length
+  useEffect(() => {
+    if (i < 0) return
+    const k = e => { if (e.key === 'Escape') setI(-1); if (e.key === 'ArrowRight') setI(x => (x + 1) % n); if (e.key === 'ArrowLeft') setI(x => (x - 1 + n) % n) }
+    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
+  }, [i, n])
+  return <section className="band alt" id="gallery"><div className="wrap">
+    <Head kick="On the ground" title="Photo Gallery" sub="Stadiums, clubs, academies and events from Amr’s work in Egyptian football." />
+    <div className="gal">{GALLERY.map((g, j) => <motion.button initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: .6, ease }} key={j} className="ph" onClick={() => setI(j)} whileHover={{ y: -4 }} aria-label={'Open photo: ' + g.cap}>
+      <img src={g.src} alt={g.cap} loading="lazy" /><span className="cap"><small>{g.tag}</small>{g.cap}</span></motion.button>)}</div>
+  </div>
+  <AnimatePresence>{i >= 0 && <motion.div className="lb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setI(-1)} role="dialog" aria-modal="true">
+    <motion.figure key={i} initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .35, ease }} onClick={e => e.stopPropagation()}>
+      <img src={GALLERY[i].src} alt={GALLERY[i].cap} /><figcaption>{GALLERY[i].cap}<span>{i + 1} / {n}</span></figcaption>
+    </motion.figure>
+    <button className="lbx" aria-label="Close" onClick={() => setI(-1)}>×</button>
+    <button className="lbn p" aria-label="Previous photo" onClick={e => { e.stopPropagation(); setI((i - 1 + n) % n) }}>‹</button>
+    <button className="lbn n" aria-label="Next photo" onClick={e => { e.stopPropagation(); setI((i + 1) % n) }}>›</button>
+  </motion.div>}</AnimatePresence></section>
+}
+
 function Contact() {
   return <section className="band contact" id="contact"><div className="wrap">
     <Reveal><motion.h2 variants={up}>Looking for the Right Signing?</motion.h2>
@@ -203,6 +225,6 @@ const ICONS = <svg width="0" height="0" style={{ position: 'absolute' }}>
 export default function App() {
   const [active, setActive] = useState(REPORTS[0].id)
   const openReport = name => { const r = REPORTS.find(x => x.name === name); if (r) { setActive(r.id); document.getElementById('reports').scrollIntoView({ behavior: 'smooth' }) } }
-  return <>{ICONS}<Nav /><Hero /><Clubs /><Career /><Transfers openReport={openReport} /><Reports active={active} setActive={setActive} /><Skills /><Edu /><Contact />
+  return <>{ICONS}<Nav /><Hero /><Clubs /><Career /><Transfers openReport={openReport} /><Reports active={active} setActive={setActive} /><Skills /><Edu /><Gallery /><Contact />
     <footer>© 2026 Amr Alaa Elassy · <a href={LINKS.facebook}>Facebook</a> · <a href={LINKS.linkedin}>LinkedIn</a></footer></>
 }

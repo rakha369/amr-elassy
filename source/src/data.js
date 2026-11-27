@@ -3,6 +3,15 @@ import rak from './assets/rak.png'
 import twoa from './assets/twoa.png'
 import zulfi from './assets/zulfi.png'
 import innova from './assets/innova.png'
+import g1 from './assets/gallery/g1.jpg'
+import g2 from './assets/gallery/g2.jpg'
+import g3 from './assets/gallery/g3.jpg'
+import g4 from './assets/gallery/g4.jpg'
+import g5 from './assets/gallery/g5.jpg'
+import g6 from './assets/gallery/g6.jpg'
+import g7 from './assets/gallery/g7.jpg'
+import g8 from './assets/gallery/g8.jpg'
+import g9 from './assets/gallery/g9.jpg'
 
 export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/amr-elassy-6a3b7a332/',
@@ -117,4 +126,16 @@ export const EDU = [
   { i: 'cap', t: 'B.Sc. Electronics & Communication Engineering', o: 'Misr Higher Institute for Engineering and Technology', ou: 'https://www.linkedin.com/school/misr-higher-institute-for-engineering-and-technology/', d: 'Graduation project graded Excellent and funded by ITIDA’s ITAC programme.', when: '2019 – 2024' },
   { i: 'db', t: 'Data Analysis Diploma', o: 'National Telecommunication Institute (NTI)', ou: 'https://www.nti.sci.eg/', d: 'Python, SQL, statistics, ETL and visualisation with Power BI and Tableau.', link: ['Certificate', 'https://drive.google.com/file/d/117Nff_t1iK6nGtNoDNjVoYqCIh_ESNg4/view?usp=sharing'], when: 'Nov 2024' },
   { i: 'bar', t: 'Data & Business Analysis Diploma', o: 'Tech Mind', d: 'KPI definition and dashboards for sports and finance.', link: ['View', 'https://www.linkedin.com/posts/amr-elassy-6a3b7a332_dataanalytics-businessanalysis-sql-activity-7297241044587270145-vNcR'], when: 'Feb 2025' },
+]
+
+export const GALLERY = [
+  { src: g4, cap: 'Ghazl El Mahalla Stadium', tag: 'Ghazl El Mahalla' },
+  { src: g1, cap: 'Al Ahly SC', tag: 'Club visits' },
+  { src: g6, cap: 'Presenting RakTech Sports', tag: 'RakTech' },
+  { src: g7, cap: 'Egyptian Cup final celebrations', tag: 'Match day' },
+  { src: g5, cap: 'Right to Dream Egypt', tag: 'Academy visits' },
+  { src: g3, cap: 'Al Ahly SC trophy room', tag: 'Club visits' },
+  { src: g9, cap: 'Ghazl El Mahalla Football Company', tag: 'Ghazl El Mahalla' },
+  { src: g2, cap: 'At an official sports event', tag: 'Events' },
+  { src: g8, cap: 'Right to Dream Egypt', tag: 'Academy visits' },
 ]
