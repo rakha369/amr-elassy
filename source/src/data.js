@@ -129,13 +129,13 @@ export const EDU = [
 ]
 
 export const GALLERY = [
-  { src: g4, cap: 'Ghazl El Mahalla Stadium', tag: 'Ghazl El Mahalla' },
-  { src: g1, cap: 'Al Ahly SC', tag: 'Club visits' },
-  { src: g6, cap: 'Presenting RakTech Sports', tag: 'RakTech' },
-  { src: g7, cap: 'Egyptian Cup final celebrations', tag: 'Match day' },
-  { src: g5, cap: 'Right to Dream Egypt', tag: 'Academy visits' },
-  { src: g3, cap: 'Al Ahly SC trophy room', tag: 'Club visits' },
-  { src: g9, cap: 'Ghazl El Mahalla Football Company', tag: 'Ghazl El Mahalla' },
-  { src: g2, cap: 'At an official sports event', tag: 'Events' },
-  { src: g8, cap: 'Right to Dream Egypt', tag: 'Academy visits' },
+  { src: g4, pos: '50% 60%', cap: 'Ghazl El Mahalla Stadium', tag: 'Ghazl El Mahalla' },
+  { src: g1, pos: '72% 50%', cap: 'Al Ahly SC', tag: 'Club visits' },
+  { src: g6, pos: '78% 45%', cap: 'Presenting RakTech Sports', tag: 'RakTech' },
+  { src: g7, pos: '50% 30%', cap: 'Egyptian Cup final celebrations', tag: 'Match day' },
+  { src: g5, pos: '80% 40%', cap: 'Right to Dream Egypt', tag: 'Academy visits' },
+  { src: g3, pos: '50% 60%', cap: 'Al Ahly SC trophy room', tag: 'Club visits' },
+  { src: g9, pos: '50% 35%', cap: 'Ghazl El Mahalla Football Company', tag: 'Ghazl El Mahalla' },
+  { src: g2, pos: '0% 30%', cap: 'At an official sports event', tag: 'Events' },
+  { src: g8, pos: '50% 50%', cap: 'Right to Dream Egypt', tag: 'Academy visits' },
 ]

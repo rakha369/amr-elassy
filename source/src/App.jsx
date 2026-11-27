@@ -180,7 +180,7 @@ function Gallery() {
   return <section className="band alt" id="gallery"><div className="wrap">
     <Head kick="On the ground" title="Photo Gallery" sub="Stadiums, clubs, academies and events from Amr’s work in Egyptian football." />
     <div className="gal">{GALLERY.map((g, j) => <motion.button initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: .6, ease }} key={j} className="ph" onClick={() => setI(j)} whileHover={{ y: -4 }} aria-label={'Open photo: ' + g.cap}>
-      <img src={g.src} alt={g.cap} loading="lazy" /><span className="cap"><small>{g.tag}</small>{g.cap}</span></motion.button>)}</div>
+      <img src={g.src} alt={g.cap} loading="lazy" style={{ objectPosition: g.pos }} /><span className="cap"><small>{g.tag}</small>{g.cap}</span></motion.button>)}</div>
   </div>
   <AnimatePresence>{i >= 0 && <motion.div className="lb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setI(-1)} role="dialog" aria-modal="true">
     <motion.figure key={i} initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .35, ease }} onClick={e => e.stopPropagation()}>
